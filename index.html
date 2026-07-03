@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Texas Beauty Salon — Spring, TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Manrope:wght@300..800&amp;display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f6f1e7; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-12px) rotate(-4deg); } }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    ::selection { background: #c2571b; color: #f6f1e7; }
+  </style>
+  <script src="salon-fx.js"></script>
+</helmet>
+
+<div style="--accent: {{ accent }}; background: #f6f1e7; color: #201a13; font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif; overflow-x: clip; min-height: 100vh;" data-screen-label="Texas Beauty Salon">
+
+  <!-- ============ NAV ============ -->
+  <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; background: rgba(246,241,231,0.82); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(32,26,19,0.1);">
+    <a href="#top" style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: 0.01em; color: #201a13; text-decoration: none;">Texas Beauty<span style="color: var(--accent, #c2571b);">.</span></a>
+    <div style="display: flex; align-items: center; gap: 34px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">
+      <a href="#services" style="color: #201a13; text-decoration: none;" style-hover="color: var(--accent, #c2571b);">Services</a>
+      <a href="#about" style="color: #201a13; text-decoration: none;" style-hover="color: var(--accent, #c2571b);">About</a>
+      <a href="#reviews" style="color: #201a13; text-decoration: none;" style-hover="color: var(--accent, #c2571b);">Reviews</a>
+      <a href="#visit" style="color: #201a13; text-decoration: none;" style-hover="color: var(--accent, #c2571b);">Visit</a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <a href="tel:+18329225592" style="font-size: 13px; font-weight: 700; color: #201a13; text-decoration: none; letter-spacing: 0.03em;" style-hover="color: var(--accent, #c2571b);">(832) 922-5592</a>
+      <a href="#book" style="background: #201a13; color: #f6f1e7; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 24px; border-radius: 999px; text-decoration: none; transition: background 0.25s ease;" style-hover="background: var(--accent, #c2571b);">Book now</a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" style="position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 40px 60px;">
+    <hair-field style="position: absolute; inset: 0; opacity: 0.55;"></hair-field>
+    <div style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: center;">
+      <div>
+        <fx-reveal y="18px" dur="0.8">
+          <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent, #c2571b);">Spring, Texas · Marcin Plaza</p>
+        </fx-reveal>
+        <h1 style="margin: 22px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; font-size: clamp(58px, 7.6vw, 128px); line-height: 0.98; letter-spacing: -0.015em;">
+          <fx-words stagger="0.08">Walk out looking</fx-words>
+          <span style="display: block; font-style: italic; color: var(--accent, #c2571b);"><fx-words delay="0.3" stagger="0.09">like a hair model.</fx-words></span>
+        </h1>
+        <fx-reveal delay="0.75" y="24px">
+          <p style="margin: 28px 0 0; max-width: 46ch; font-size: 17px; line-height: 1.7; color: #6d6250; font-weight: 500;">Cuts, color, balayage, and keratin by Sergio — open on Sundays when most salons are closed.</p>
+        </fx-reveal>
+        <fx-reveal delay="0.9" y="24px">
+          <div style="margin-top: 38px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+            <a href="#book" style="background: var(--accent, #c2571b); color: #f6f1e7; font-size: 15px; font-weight: 700; padding: 18px 38px; border-radius: 999px; text-decoration: none; letter-spacing: 0.04em; box-shadow: 0 18px 40px -18px rgba(194,87,27,0.7); transition: transform 0.25s ease, box-shadow 0.25s ease;" style-hover="transform: translateY(-2px); box-shadow: 0 26px 50px -18px rgba(194,87,27,0.85);">Book your chair</a>
+            <a href="tel:+18329225592" style="border: 1.5px solid rgba(32,26,19,0.3); color: #201a13; font-size: 15px; font-weight: 600; padding: 17px 32px; border-radius: 999px; text-decoration: none; transition: border-color 0.25s ease, color 0.25s ease;" style-hover="border-color: var(--accent, #c2571b); color: var(--accent, #c2571b);">Call the salon</a>
+          </div>
+        </fx-reveal>
+      </div>
+
+      <div style="position: relative;">
+        <div style="position: absolute; inset: -14px 14px 14px -14px; border: 1.5px solid var(--accent, #c2571b); border-radius: 240px 240px 24px 24px; z-index: 0;"></div>
+        <fx-parallax speed="0.08">
+          <fx-reveal y="0" scale="1.05" dur="1.3">
+            <img src="assets/hero.jpg" alt="Client with glossy balayage at Texas Beauty Salon" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 240px 240px 24px 24px; position: relative; z-index: 1;">
+          </fx-reveal>
+        </fx-parallax>
+        <div style="position: absolute; z-index: 2; bottom: -26px; left: -34px; background: #201a13; color: #f6f1e7; border-radius: 50%; width: 128px; height: 128px; display: grid; place-items: center; text-align: center; animation: floaty 6s ease-in-out infinite;">
+          <div>
+            <div style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 30px; font-style: italic; color: #eab661;">4.7★</div>
+            <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; margin-top: 2px;">on Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <sc-if value="{{ marquee }}" hint-placeholder-val="{{ true }}">
+    <fx-marquee dur="24" style="background: #201a13; color: #f6f1e7; padding: 22px 0; transform: rotate(-1.2deg) scale(1.02); border-top: 1px solid #201a13; border-bottom: 1px solid #201a13;">
+      <span style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 30px; font-style: italic; padding-right: 8px;">Cuts&nbsp;&nbsp;·&nbsp;&nbsp;Color&nbsp;&nbsp;·&nbsp;&nbsp;Balayage&nbsp;&nbsp;·&nbsp;&nbsp;Keratin&nbsp;&nbsp;·&nbsp;&nbsp;Blowouts&nbsp;&nbsp;·&nbsp;&nbsp;<span style="color: #eab661;">Open Sundays</span>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+    </fx-marquee>
+  </sc-if>
+
+  <!-- ============ STATS ============ -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 90px 40px 60px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;">
+    <fx-reveal>
+      <div style="border-top: 2px solid #201a13; padding-top: 24px;">
+        <div style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 68px; line-height: 1;"><fx-count to="4.7" decimals="1"></fx-count><span style="color: var(--accent, #c2571b); font-style: italic;">★</span></div>
+        <p style="margin: 12px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6d6250;">Google rating</p>
+      </div>
+    </fx-reveal>
+    <fx-reveal delay="0.12">
+      <div style="border-top: 2px solid #201a13; padding-top: 24px;">
+        <div style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 68px; line-height: 1;"><fx-count to="26"></fx-count></div>
+        <p style="margin: 12px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6d6250;">Google reviews</p>
+      </div>
+    </fx-reveal>
+    <fx-reveal delay="0.24">
+      <div style="border-top: 2px solid var(--accent, #c2571b); padding-top: 24px;">
+        <div style="font-family: 'Bodoni Moda', Georgia, serif; font-size: 68px; line-height: 1; font-style: italic; color: var(--accent, #c2571b);">Sun</div>
+        <p style="margin: 12px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6d6250;">Open Sundays, until 7 PM</p>
+      </div>
+    </fx-reveal>
+  </section>
+
+  <!-- ============ SERVICES (horizontal scroll) ============ -->
+  <section id="services">
+    <fx-horizontal>
+      <div style="display: flex; align-items: center; gap: 36px; padding: 0 40px;">
+        <div style="width: 34vw; min-width: 380px; flex-shrink: 0;">
+          <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent, #c2571b);">Services</p>
+          <h2 style="margin: 18px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; font-size: clamp(44px, 4.6vw, 76px); line-height: 1.02; letter-spacing: -0.01em;">Everything your hair is asking for<span style="color: var(--accent, #c2571b);">.</span></h2>
+          <p style="margin: 24px 0 0; font-size: 16px; line-height: 1.7; color: #6d6250; max-width: 38ch; font-weight: 500;">Keep scrolling — the chairs slide by. Six ways to leave better than you came in.</p>
+          <p style="margin: 28px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #201a13;">Scroll →</p>
+        </div>
+
+        <div style="width: 420px; flex-shrink: 0;">
+          <div style="position: relative; overflow: hidden; border-radius: 20px;">
+            <img src="assets/cut.jpg" alt="Precision haircut" style="display: block; width: 100%; height: 480px; object-fit: cover; transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);" style-hover="transform: scale(1.05);">
+            <span style="position: absolute; top: 16px; left: 16px; background: #f6f1e7; color: #201a13; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;">01</span>
+          </div>
+          <h3 style="margin: 20px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 32px; font-weight: 500;">Haircuts</h3>
+          <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #6d6250; font-weight: 500;">Precision cuts for women and men, tailored to your face and routine.</p>
+        </div>
+
+        <div style="width: 420px; flex-shrink: 0;">
+          <div style="position: relative; overflow: hidden; border-radius: 20px; height: 480px; background: repeating-linear-gradient(-45deg, #ece5d6 0px, #ece5d6 12px, #f1ebdd 12px, #f1ebdd 24px); display: grid; place-items: center;">
+            <span style="font-family: ui-monospace, monospace; font-size: 12px; color: #8a7f6b; letter-spacing: 0.08em;">[ color &amp; highlights photo ]</span>
+            <span style="position: absolute; top: 16px; left: 16px; background: #f6f1e7; color: #201a13; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;">02</span>
+          </div>
+          <h3 style="margin: 20px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 32px; font-weight: 500;">Color &amp; Highlights</h3>
+          <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #6d6250; font-weight: 500;">Full color, root touch-ups, and dimensional highlights.</p>
+        </div>
+
+        <div style="width: 420px; flex-shrink: 0;">
+          <div style="position: relative; overflow: hidden; border-radius: 20px;">
+            <img src="assets/balayage.jpg" alt="Hand-painted balayage" style="display: block; width: 100%; height: 480px; object-fit: cover; transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);" style-hover="transform: scale(1.05);">
+            <span style="position: absolute; top: 16px; left: 16px; background: #f6f1e7; color: #201a13; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;">03</span>
+          </div>
+          <h3 style="margin: 20px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 32px; font-weight: 500;">Balayage</h3>
+          <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #6d6250; font-weight: 500;">Hand-painted, low-maintenance color that grows out beautifully.</p>
+        </div>
+
+        <div style="width: 420px; flex-shrink: 0;">
+          <div style="position: relative; overflow: hidden; border-radius: 20px;">
+            <img src="assets/keratin.jpg" alt="Keratin-smooth hair" style="display: block; width: 100%; height: 480px; object-fit: cover; transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);" style-hover="transform: scale(1.05);">
+            <span style="position: absolute; top: 16px; left: 16px; background: #f6f1e7; color: #201a13; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;">04</span>
+          </div>
+          <h3 style="margin: 20px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 32px; font-weight: 500;">Keratin Treatments</h3>
+          <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #6d6250; font-weight: 500;">Weeks of smooth, frizz-free, mirror-shine hair.</p>
+        </div>
+
+        <div style="width: 420px; flex-shrink: 0;">
+          <div style="position: relative; overflow: hidden; border-radius: 20px; height: 480px; background: repeating-linear-gradient(-45deg, #ece5d6 0px, #ece5d6 12px, #f1ebdd 12px, #f1ebdd 24px); display: grid; place-items: center;">
+            <span style="font-family: ui-monospace, monospace; font-size: 12px; color: #8a7f6b; letter-spacing: 0.08em;">[ blowout &amp; styling photo ]</span>
+            <span style="position: absolute; top: 16px; left: 16px; background: #f6f1e7; color: #201a13; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;">05</span>
+          </div>
+          <h3 style="margin: 20px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 32px; font-weight: 500;">Blowouts &amp; Styling</h3>
+          <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #6d6250; font-weight: 500;">Event-ready blowouts, waves, and updos.</p>
+        </div>
+
+        <div style="width: 420px; flex-shrink: 0; padding-right: 40px;">
+          <div style="position: relative; overflow: hidden; border-radius: 20px; height: 480px; background: repeating-linear-gradient(-45deg, #ece5d6 0px, #ece5d6 12px, #f1ebdd 12px, #f1ebdd 24px); display: grid; place-items: center;">
+            <span style="font-family: ui-monospace, monospace; font-size: 12px; color: #8a7f6b; letter-spacing: 0.08em;">[ wash &amp; treatment photo ]</span>
+            <span style="position: absolute; top: 16px; left: 16px; background: #f6f1e7; color: #201a13; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;">06</span>
+          </div>
+          <h3 style="margin: 20px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 32px; font-weight: 500;">Wash &amp; Treatments</h3>
+          <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #6d6250; font-weight: 500;">Deep conditioning and scalp care that repairs from the inside.</p>
+        </div>
+      </div>
+    </fx-horizontal>
+  </section>
+
+  <!-- ============ ABOUT (dark) ============ -->
+  <section id="about" style="background: #201a13; color: #efe8da; padding: 130px 40px; position: relative; overflow: hidden;">
+    <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center;">
+      <fx-parallax speed="0.1">
+        <div style="position: relative;">
+          <img src="assets/salon.jpg" alt="Inside Texas Beauty Salon" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px;">
+          <div style="position: absolute; top: -22px; right: -22px; width: 110px; height: 110px; animation: spinSlow 18s linear infinite;">
+            <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+              <defs><path id="circ" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"></path></defs>
+              <text style="font-size: 11.5px; letter-spacing: 2.5px; fill: #eab661; font-family: Manrope, sans-serif; font-weight: 700;"><textPath href="#circ">OPEN SUNDAYS · OPEN SUNDAYS · </textPath></text>
+            </svg>
+          </div>
+        </div>
+      </fx-parallax>
+      <div>
+        <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #eab661;">About the salon</p>
+        <h2 style="margin: 20px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.2vw, 68px); line-height: 1.05; letter-spacing: -0.01em;">
+          <fx-words stagger="0.045">Sergio knows what you want — all the time.</fx-words>
+        </h2>
+        <fx-reveal delay="0.4">
+          <p style="margin: 28px 0 0; font-size: 17px; line-height: 1.8; color: rgba(239,232,218,0.72); max-width: 52ch; font-weight: 400;">Tucked inside Marcin Plaza in Spring, Texas Beauty Salon is where regulars send their friends. No rushed chairs, no upsells — just a stylist who listens first and cuts second, seven days a week.</p>
+        </fx-reveal>
+        <fx-reveal delay="0.55">
+          <p style="margin: 26px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 26px; line-height: 1.4; color: #eab661; max-width: 40ch;">“He works magic.” — a client, after keratin</p>
+        </fx-reveal>
+        <fx-reveal delay="0.7">
+          <a href="#book" style="display: inline-block; margin-top: 36px; border: 1.5px solid rgba(239,232,218,0.35); color: #efe8da; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 32px; border-radius: 999px; text-decoration: none; transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;" style-hover="background: #eab661; border-color: #eab661; color: #201a13;">Meet us in the chair</a>
+        </fx-reveal>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews" style="max-width: 1280px; margin: 0 auto; padding: 130px 40px 90px;">
+    <fx-reveal>
+      <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent, #c2571b);">Reviews</p>
+      <h2 style="margin: 18px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 72px); line-height: 1.02;">Word gets around<span style="font-style: italic; color: var(--accent, #c2571b);"> Spring</span>.</h2>
+    </fx-reveal>
+    <div style="margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; align-items: start;">
+      <fx-reveal delay="0">
+        <figure style="margin: 0; background: #fffdf8; border: 1px solid rgba(32,26,19,0.1); border-radius: 20px; padding: 36px; transform: rotate(-1deg);">
+          <div style="color: var(--accent, #c2571b); font-size: 18px; letter-spacing: 3px;">★★★★★</div>
+          <blockquote style="margin: 20px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 23px; line-height: 1.45; font-weight: 500;">“Wash, cut, keratin treatment, and walked out looking like a hair model. Sergio is amazing! He works magic.”</blockquote>
+          <figcaption style="margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6d6250;">Irma Solis · Google review</figcaption>
+        </figure>
+      </fx-reveal>
+      <fx-reveal delay="0.14">
+        <figure style="margin: 44px 0 0; background: #201a13; color: #efe8da; border-radius: 20px; padding: 36px; transform: rotate(1.2deg);">
+          <div style="color: #eab661; font-size: 18px; letter-spacing: 3px;">★★★★★</div>
+          <blockquote style="margin: 20px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 23px; line-height: 1.45; font-weight: 500;">“My hair turned out more than amazing, and Sergio is my new go-to guy. It was even open on a Sunday.”</blockquote>
+          <figcaption style="margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(239,232,218,0.6);">Abs Wright · Google review</figcaption>
+        </figure>
+      </fx-reveal>
+      <fx-reveal delay="0.28">
+        <figure style="margin: 12px 0 0; background: #fffdf8; border: 1px solid rgba(32,26,19,0.1); border-radius: 20px; padding: 36px; transform: rotate(-0.6deg);">
+          <div style="color: var(--accent, #c2571b); font-size: 18px; letter-spacing: 3px;">★★★★★</div>
+          <blockquote style="margin: 20px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 23px; line-height: 1.45; font-weight: 500;">“The owner is really nice and he knows what you want, all the time.”</blockquote>
+          <figcaption style="margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6d6250;">Google reviewer</figcaption>
+        </figure>
+      </fx-reveal>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING ============ -->
+  <section id="book" style="max-width: 1280px; margin: 0 auto; padding: 60px 40px 130px;">
+    <div style="background: #fffdf8; border: 1px solid rgba(32,26,19,0.1); border-radius: 28px; display: grid; grid-template-columns: 5fr 7fr; overflow: hidden;">
+      <div style="background: var(--accent, #c2571b); color: #f6f1e7; padding: 56px 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px;">
+        <div>
+          <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.85;">Booking</p>
+          <h2 style="margin: 18px 0 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; font-size: clamp(38px, 3.6vw, 58px); line-height: 1.04;">Save your seat in Sergio’s chair.</h2>
+          <p style="margin: 22px 0 0; font-size: 15px; line-height: 1.7; opacity: 0.9; font-weight: 500;">Tell us what you’re after and when — we’ll call you back to lock in a time. Prefer to talk? Call any day of the week.</p>
+        </div>
+        <a href="tel:+18329225592" style="color: #f6f1e7; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 28px; text-decoration: none;">(832) 922-5592</a>
+      </div>
+
+      <div style="padding: 56px 48px;">
+        <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px;">
+            <label style="display: block;">
+              <span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6d6250; margin-bottom: 8px;">Your name</span>
+              <input value="{{ name }}" onChange="{{ onName }}" placeholder="First name is fine" style="width: 100%; box-sizing: border-box; background: #f6f1e7; border: 1px solid rgba(32,26,19,0.15); border-radius: 12px; padding: 15px 16px; font-size: 15px; font-family: inherit; color: #201a13; outline: none;" style-focus="border-color: var(--accent, #c2571b);">
+            </label>
+            <label style="display: block;">
+              <span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6d6250; margin-bottom: 8px;">Phone</span>
+              <input value="{{ phone }}" onChange="{{ onPhone }}" placeholder="(___) ___-____" style="width: 100%; box-sizing: border-box; background: #f6f1e7; border: 1px solid rgba(32,26,19,0.15); border-radius: 12px; padding: 15px 16px; font-size: 15px; font-family: inherit; color: #201a13; outline: none;" style-focus="border-color: var(--accent, #c2571b);">
+            </label>
+            <label style="display: block; grid-column: 1 / -1;">
+              <span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6d6250; margin-bottom: 8px;">Service</span>
+              <select value="{{ service }}" onChange="{{ onService }}" style="width: 100%; box-sizing: border-box; background: #f6f1e7; border: 1px solid rgba(32,26,19,0.15); border-radius: 12px; padding: 15px 16px; font-size: 15px; font-family: inherit; color: #201a13; outline: none;">
+                <option>Haircut</option>
+                <option>Color / Highlights</option>
+                <option>Balayage</option>
+                <option>Keratin Treatment</option>
+                <option>Blowout / Styling</option>
+                <option>Wash &amp; Treatment</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+            <div style="grid-column: 1 / -1;">
+              <span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6d6250; margin-bottom: 10px;">Time of day</span>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <sc-for list="{{ timeChips }}" as="chip" hint-placeholder-count="4">
+                  <button onClick="{{ chip.pick }}" style="{{ chip.style }}">{{ chip.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <button onClick="{{ onSubmit }}" style="grid-column: 1 / -1; margin-top: 6px; background: #201a13; color: #f6f1e7; border: none; cursor: pointer; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 19px; border-radius: 999px; font-family: inherit; transition: background 0.25s ease;" style-hover="background: var(--accent, #c2571b);">Request appointment</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+          <div style="min-height: 320px; display: grid; place-content: center; text-align: center; gap: 8px;">
+            <div style="font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 44px; color: var(--accent, #c2571b);">See you soon{{ confirmName }}.</div>
+            <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; color: #6d6250; max-width: 42ch; font-weight: 500;">Your request is in. We’ll call you back to confirm a time — usually the same day.</p>
+            <button onClick="{{ onReset }}" style="margin: 22px auto 0; background: none; border: 1.5px solid rgba(32,26,19,0.25); color: #201a13; cursor: pointer; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 13px 26px; border-radius: 999px; font-family: inherit;" style-hover="border-color: var(--accent, #c2571b); color: var(--accent, #c2571b);">Book another</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT + FOOTER (dark) ============ -->
+  <section id="visit" style="background: #201a13; color: #efe8da; padding: 110px 40px 0;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <h2 style="margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; font-size: clamp(48px, 6vw, 100px); line-height: 1;">
+        <fx-words stagger="0.06">Come see us.</fx-words>
+      </h2>
+      <div style="margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 44px; border-top: 1px solid rgba(239,232,218,0.15); padding-top: 44px;">
+        <fx-reveal>
+          <div>
+            <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #eab661;">Find us</p>
+            <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: rgba(239,232,218,0.75);">4915 Farm to Market 2920<br>Spring, TX 77388<br>Inside Marcin Plaza</p>
+            <a href="https://maps.app.goo.gl/qwYs5Wm6W3NRevZj9" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 18px; color: #eab661; font-size: 14px; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(234,182,97,0.4); padding-bottom: 2px;">Get directions ↗</a>
+          </div>
+        </fx-reveal>
+        <fx-reveal delay="0.12">
+          <div>
+            <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #eab661;">Hours</p>
+            <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: rgba(239,232,218,0.75);">Open through the week and on Sundays, usually until 7 PM. Call ahead to confirm today’s hours.</p>
+          </div>
+        </fx-reveal>
+        <fx-reveal delay="0.24">
+          <div>
+            <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #eab661;">Reach us</p>
+            <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: rgba(239,232,218,0.75);">Questions about a color correction or a big change? A quick call is the fastest answer.</p>
+            <a href="tel:+18329225592" style="display: inline-block; margin-top: 18px; color: #eab661; font-size: 14px; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(234,182,97,0.4); padding-bottom: 2px;">Call (832) 922-5592</a>
+          </div>
+        </fx-reveal>
+      </div>
+
+      <div style="margin-top: 90px; overflow: hidden;">
+        <fx-reveal y="60px" dur="1.2">
+          <div style="font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; font-size: clamp(70px, 11.5vw, 200px); line-height: 0.9; text-align: center; color: rgba(239,232,218,0.1); white-space: nowrap; letter-spacing: -0.02em; transform: translateY(18%);">Texas Beauty</div>
+        </fx-reveal>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgba(239,232,218,0.12); padding: 26px 0 30px; font-size: 13px; color: rgba(239,232,218,0.5); font-weight: 500;">
+        <span>© 2026 Texas Beauty Salon · Spring, TX</span>
+        <span style="display: flex; gap: 26px;">
+          <a href="#services" style="color: rgba(239,232,218,0.6); text-decoration: none;">Services</a>
+          <a href="#book" style="color: rgba(239,232,218,0.6); text-decoration: none;">Book</a>
+          <a href="tel:+18329225592" style="color: rgba(239,232,218,0.6); text-decoration: none;">(832) 922-5592</a>
+        </span>
+      </div>
+    </div>
+  </section>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;accent&quot;: {
+    &quot;editor&quot;: &quot;color&quot;,
+    &quot;default&quot;: &quot;#c2571b&quot;,
+    &quot;tsType&quot;: &quot;string&quot;,
+    &quot;options&quot;: [&quot;#c2571b&quot;, &quot;#b0486e&quot;, &quot;#8a6a34&quot;, &quot;#3f6e5a&quot;],
+    &quot;section&quot;: &quot;Theme&quot;
+  },
+  &quot;marquee&quot;: {
+    &quot;editor&quot;: &quot;boolean&quot;,
+    &quot;default&quot;: true,
+    &quot;tsType&quot;: &quot;boolean&quot;,
+    &quot;section&quot;: &quot;Sections&quot;
+  }
+}">
+class Component extends DCLogic {
+  state = {
+    name: "",
+    phone: "",
+    service: "Haircut",
+    time: "Flexible",
+    submitted: false
+  };
+
+  renderVals() {
+    const accent = this.props.accent ?? "#c2571b";
+    const times = ["Morning", "Afternoon", "Evening", "Flexible"];
+    const timeChips = times.map((label) => {
+      const on = this.state.time === label;
+      return {
+        label,
+        pick: () => this.setState({ time: label }),
+        style: {
+          fontFamily: "inherit",
+          fontSize: "14px",
+          fontWeight: 600,
+          padding: "12px 22px",
+          borderRadius: "999px",
+          cursor: "pointer",
+          transition: "all 0.2s ease",
+          background: on ? accent : "#f6f1e7",
+          color: on ? "#f6f1e7" : "#201a13",
+          border: on ? "1px solid " + accent : "1px solid rgba(32,26,19,0.2)"
+        }
+      };
+    });
+
+    return {
+      accent,
+      marquee: this.props.marquee ?? true,
+      name: this.state.name,
+      phone: this.state.phone,
+      service: this.state.service,
+      timeChips,
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      confirmName: this.state.name ? ", " + this.state.name.trim().split(/\s+/)[0] : "",
+      onName: (e) => this.setState({ name: e.target.value }),
+      onPhone: (e) => this.setState({ phone: e.target.value }),
+      onService: (e) => this.setState({ service: e.target.value }),
+      onSubmit: () => this.setState({ submitted: true }),
+      onReset: () => this.setState({ submitted: false, name: "", phone: "" })
+    };
+  }
+}
+</script>
+</body>
+</html>
